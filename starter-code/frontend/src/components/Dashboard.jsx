@@ -38,9 +38,9 @@ export default function Dashboard({ token, user, onLogout }) {
     setError("");
 
     try {
-      const data = await createTask(token, newTask);
-      setTasks((currentTasks) => [...currentTasks, data.task]);
+      await createTask(token, newTask);
       setNewTask("");
+      await loadTasks();
     } catch (err) {
       setError("Something went wrong while saving the review item.");
     } finally {
@@ -80,7 +80,7 @@ export default function Dashboard({ token, user, onLogout }) {
           onChange={(event) => setNewTask(event.target.value)}
           placeholder="Add a candidate review item..."
         />
-        <button type="submit" disabled={isSaving}>
+        <button type="submit" disabled={isSaving || !newTask.trim()}>
           {isSaving ? "Adding..." : "Add review item"}
         </button>
       </form>
